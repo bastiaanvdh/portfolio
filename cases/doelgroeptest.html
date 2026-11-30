@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Case: Doelgroeptest | Bastiaan van der Horst</title>
+<meta name="description" content="Van 30.000 klanten naar een doelgroep met uitlegbare regels, een vaste controlegroep en een effectmeting met 95%-betrouwbaarheidsinterval. SQL in BigQuery, fictieve data.">
+<meta name="author" content="Bastiaan van der Horst">
+<link rel="canonical" href="https://bastiaanvdh.github.io/portfolio/cases/doelgroeptest.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bastiaanvdh.github.io/portfolio/cases/doelgroeptest.html">
+<meta property="og:title" content="Case: Doelgroeptest">
+<meta property="og:description" content="Van 30.000 klanten naar een doelgroep met uitlegbare regels, een vaste controlegroep en een effectmeting met 95%-betrouwbaarheidsinterval. SQL in BigQuery, fictieve data.">
+<meta property="og:image" content="https://bastiaanvdh.github.io/portfolio/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bastiaanvdh.github.io/portfolio/og-image.png?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Case: Doelgroeptest",
+  "description": "Van 30.000 klanten naar een doelgroep met uitlegbare regels, een vaste controlegroep en een effectmeting met 95%-betrouwbaarheidsinterval. SQL in BigQuery, fictieve data.",
+  "author": { "@type": "Person", "name": "Bastiaan van der Horst", "url": "https://bastiaanvdh.github.io/portfolio/" },
+  "publisher": { "@type": "Person", "name": "Bastiaan van der Horst" },
+  "mainEntityOfPage": "https://bastiaanvdh.github.io/portfolio/cases/doelgroeptest.html",
+  "about": ["SQL", "BigQuery", "A/B testing", "Audience selection", "Data Studio"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Case-pagina's: zelfde huisstijl als de homepage. Donker, oranje accent, Archivo + JetBrains Mono. */
+:root{--bg:#0F0F0E;--bg2:#181816;--ink:#EDEAE4;--mid:#8F8B84;--dim:#57544F;--line:#2A2926;--accent:#FF8A3D;--on-accent:#140C06;
+  --sans:"Archivo","Arial Narrow","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+a{color:inherit}
+.bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}
+.top{position:sticky;top:0;z-index:50;background:linear-gradient(var(--bg) 55%,transparent);padding-top:env(safe-area-inset-top,0px)}
+.top-in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.logo{font-weight:800;font-stretch:80%;font-size:1.05rem;text-decoration:none;display:flex;align-items:center}
+.logo i{font-style:italic;font-weight:400;font-stretch:115%;background:var(--accent);color:var(--on-accent);padding:0 3px;margin:0 1px 0 6px}
+.top-r{display:flex;align-items:center;gap:22px}
+.m,.top-r a{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);text-decoration:none}
+.top-r a:hover{color:var(--accent)}
+.top-r b{color:var(--accent);font-weight:500}
+.container{max-width:880px;margin:0 auto;padding:56px max(24px,env(safe-area-inset-left,0px)) 40px}
+.case-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+.case-label::before{content:"("}.case-label::after{content:")"}
+h1,h2,h3{font-family:var(--sans);color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(2.8rem,7.4vw,6rem);font-weight:800;font-stretch:66%;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;margin-bottom:28px}
+.lead{font-size:clamp(1.2rem,2.1vw,1.45rem);line-height:1.5;color:var(--ink);margin-bottom:34px;max-width:40ch}
+.tech-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:46px}
+.tech-tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--mid)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:70px}
+.kpi{padding:22px 16px 22px 0}
+.kpi+.kpi{padding-left:16px;border-left:1px solid var(--line)}
+.kpi-val{display:block;font-weight:800;font-stretch:66%;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:.95;color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:10px}
+.kpi-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mid);display:block;line-height:1.4}
+.section-tag{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:70px;padding-top:18px;border-top:1px solid var(--line)}
+.section-tag::before{content:"("}.section-tag::after{content:")"}
+h2{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:14px 0 22px}
+h3{font-size:1.7rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+p{color:#C9C5BE;margin-bottom:18px;max-width:68ch}
+strong{color:var(--ink);font-weight:700}
+em{font-style:italic}
+a.inline{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+code{font-family:var(--mono);font-size:.82em;background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink);overflow-wrap:anywhere}
+ul{margin:0 0 18px;padding:0;list-style:none;border-top:1px solid var(--line)}
+li{color:#C9C5BE;padding:14px 0 14px 28px;border-bottom:1px solid var(--line);position:relative;max-width:68ch}
+li::before{content:"";position:absolute;left:4px;top:1.25em;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:26px 0 32px}
+.flow-step{padding:20px 18px 22px 0}
+.flow-step+.flow-step{padding-left:18px;border-left:1px solid var(--line)}
+.flow-num{font-family:var(--mono);font-size:.72rem;color:var(--accent);margin-bottom:16px}
+.flow-step b{display:block;font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.2}
+.flow-step span{display:block;font-size:.9rem;color:var(--mid);line-height:1.45}
+blockquote{margin:30px 0;padding:4px 0 4px 26px;border-left:3px solid var(--accent);font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.45;color:var(--ink);font-weight:500;max-width:60ch}
+.cta-card{margin-top:90px;background:var(--accent);color:var(--on-accent);border-radius:14px;padding:clamp(26px,5vw,48px)}
+.cta-card h3{color:var(--on-accent);font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;font-stretch:70%;text-transform:uppercase;line-height:.95;margin-bottom:14px}
+.cta-card p{color:var(--on-accent);font-weight:500}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;border-radius:999px;padding:12px 22px;font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s}
+.btn-primary{background:var(--on-accent);color:var(--accent)}
+.btn-primary:hover{background:var(--ink);color:var(--on-accent)}
+.btn-secondary{border:1px solid var(--on-accent);color:var(--on-accent)}
+.btn-secondary:hover{background:var(--on-accent);color:var(--accent)}
+.next{display:block;text-decoration:none;max-width:1180px;margin:110px auto 0;padding:46px max(24px,env(safe-area-inset-left,0px)) 40px;border-top:1px solid var(--line)}
+.next .m{display:flex;justify-content:space-between;gap:16px}
+.next strong{display:block;margin-top:18px;font-size:clamp(2.6rem,8vw,7rem);font-weight:800;font-stretch:66%;text-transform:uppercase;line-height:.9;color:var(--dim);transition:color .4s}
+.next:hover strong,.next:focus-visible strong{color:var(--ink)}
+.next:hover .m b{color:var(--accent)}
+footer{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:22px max(24px,env(safe-area-inset-left,0px)) calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+@media (max-width:700px){
+  body{font-size:17px}
+  .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi:nth-child(3){padding-left:0;border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  .flow-step+.flow-step{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .top-r .hide-s{display:none}
+  .container,.top-in,.next,footer{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+.shot{margin:28px 0 34px}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;color:var(--mid);margin-top:10px;line-height:1.5}
+.ci{margin:28px 0 34px}
+.ci svg{display:block;width:100%;max-width:640px;height:auto}
+.ci text{font-family:var(--mono);font-size:10px;fill:var(--mid)}
+.ci .lab{fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<header class="top"><div class="top-in">
+  <a href="../index.html" class="logo">BASTIAAN<i>v</i>dH</a>
+  <nav class="top-r" aria-label="Case-navigatie"><span class="m hide-s">Case study</span><a href="../index.html#werk">← Alle projecten</a></nav>
+</div></header>
+
+<div class="container">
+  <div class="case-label">Case study · Eigen · Fictieve data</div>
+  <h1>Wie benaderen we, en werkte het?</h1>
+  <p class="lead">Een campagne naar iedereen is makkelijk. Ik wilde laten zien hoe je kiest wie je benadert, en hoe je daarna meet of het iets opleverde.</p>
+
+  <div class="tech-row">
+    <span class="tech-tag">SQL</span><span class="tech-tag">BigQuery</span><span class="tech-tag">Data Studio (voorheen Looker Studio)</span><span class="tech-tag">Python</span><span class="tech-tag">Controlegroep</span>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><span class="kpi-val">30.000</span><span class="kpi-label">Verzonnen klanten</span></div>
+    <div class="kpi"><span class="kpi-val">6.689</span><span class="kpi-label">In de doelgroep</span></div>
+    <div class="kpi"><span class="kpi-val">664</span><span class="kpi-label">Vaste controlegroep</span></div>
+    <div class="kpi"><span class="kpi-val">95%</span><span class="kpi-label">Betrouwbaarheidsinterval</span></div>
+  </div>
+
+  <p><strong>Alle data op deze pagina is verzonnen.</strong> Het effect van variant A heb ik zelf in de datagenerator gestopt. De uitkomst bewijst dus niet dat een campagne werkt. Ze laat zien dat de meetmethode terugvindt wat erin zit.</p>
+
+  <span class="section-tag">De selectie</span>
+  <h2>Eerst poorten, dan segmenten</h2>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-num">01</div><b>Toestemming</b><span>zonder toestemming geen bericht</span></div>
+    <div class="flow-step"><div class="flow-num">02</div><b>Niet te vaak</b><span>hooguit 3 andere berichten in 7 dagen</span></div>
+    <div class="flow-step"><div class="flow-num">03</div><b>Interesse</b><span>opent of klikt mail, of bezoekt de site</span></div>
+    <div class="flow-step"><div class="flow-num">04</div><b>Segment</b><span>Sales of Inspiration, Sales gaat voor</span></div>
+  </div>
+  <figure class="shot"><img src="../assets/doelgroeptest/1-funnel.png" width="719" height="300" loading="lazy" alt="Funnel: 30.000 klanten, 28.803 met toestemming, 27.839 niet te vaak benaderd, 21.964 met interesse, 6.689 in een segment"><figcaption>Dashboardpagina 1 · fictieve data</figcaption></figure>
+  <figure class="shot"><img src="../assets/doelgroeptest/2-selectie.png" width="733" height="342" loading="lazy" alt="Selectie per segment: Sales 4.445 en Inspiration 2.244, samen 6.689 klanten"><figcaption>Dashboardpagina 2 · fictieve data</figcaption></figure>
+  <p>De selectie komt uit op 23% van de klanten met toestemming. Er gold een plafond van 30%. Dat is een maximum, geen doel: bijvullen met klanten die niet aan de regels voldoen doe ik niet.</p>
+
+  <blockquote>Regels in plaats van een model. Iedereen kan lezen waarom een klant erin zit, en zonder eerdere test met controlegroep valt er nog niets te trainen.</blockquote>
+
+  <span class="section-tag">De controlegroep</span>
+  <h2>Ongeveer 10% krijgt niets</h2>
+  <p>Zonder controlegroep zie je alleen wat benaderde klanten kochten, niet wat ze ook zonder bericht hadden gekocht. Daarom houd ik 664 klanten apart. Dat doe ik met een vaste rekenregel op het klantnummer en niet met <code>RAND()</code>: bij elke run vallen dezelfde klanten in de holdout, en iedereen kan het narekenen. De andere 6.025 zijn verdeeld over variant A en variant B.</p>
+
+  <span class="section-tag">Het resultaat</span>
+  <h2>Bij A een effect, bij B niet aangetoond</h2>
+  <p>Het verschil in gemiddelde omzet per klant over 28 dagen. Klanten die niets kochten tellen mee als € 0. Ligt de stippellijn (nul) binnen het interval, dan is er geen effect aangetoond.</p>
+  <figure class="ci"><svg viewBox="0 0 400 190" role="img" aria-label="Verschil in omzet per klant met 95%-interval. A tegen holdout 2,68 euro (1,41 tot 3,96). B tegen holdout 0,11 euro (min 1,15 tot 1,37). A tegen B 2,57 euro (1,79 tot 3,35)."><line x1="110.0" x2="110.0" y1="22" y2="170" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><text class="lab" x="20" y="18">A tegen holdout</text><text x="380" y="18" text-anchor="end">2,68  [1,41 ; 3,96]</text><line x1="194.6" x2="347.6" y1="36" y2="36" stroke="var(--accent)" stroke-width="3"/><line x1="194.6" x2="194.6" y1="30" y2="42" stroke="var(--accent)" stroke-width="2"/><line x1="347.6" x2="347.6" y1="30" y2="42" stroke="var(--accent)" stroke-width="2"/><circle cx="270.8" cy="36" r="5" fill="var(--accent)"/><text class="lab" x="20" y="70">B tegen holdout</text><text x="380" y="70" text-anchor="end">0,11  [−1,15 ; 1,37]</text><line x1="41.0" x2="192.2" y1="88" y2="88" stroke="var(--mid)" stroke-width="3"/><line x1="41.0" x2="41.0" y1="82" y2="94" stroke="var(--mid)" stroke-width="2"/><line x1="192.2" x2="192.2" y1="82" y2="94" stroke="var(--mid)" stroke-width="2"/><circle cx="116.6" cy="88" r="5" fill="var(--mid)"/><text class="lab" x="20" y="122">A tegen B</text><text x="380" y="122" text-anchor="end">2,57  [1,79 ; 3,35]</text><line x1="217.4" x2="311.0" y1="140" y2="140" stroke="var(--accent)" stroke-width="3"/><line x1="217.4" x2="217.4" y1="134" y2="146" stroke="var(--accent)" stroke-width="2"/><line x1="311.0" x2="311.0" y1="134" y2="146" stroke="var(--accent)" stroke-width="2"/><circle cx="264.2" cy="140" r="5" fill="var(--accent)"/><text x="50.0" y="184" text-anchor="middle">€ −1</text><text x="110.0" y="184" text-anchor="middle">€ 0</text><text x="170.0" y="184" text-anchor="middle">€ 1</text><text x="230.0" y="184" text-anchor="middle">€ 2</text><text x="290.0" y="184" text-anchor="middle">€ 3</text><text x="350.0" y="184" text-anchor="middle">€ 4</text></svg><figcaption>Verschil per klant in euro, met 95%-betrouwbaarheidsinterval · fictieve data</figcaption></figure>
+  <p>Bij B staat nul midden in het interval. Dat betekent niet dat B niets doet. Het betekent dat deze test een klein effect niet kan onderscheiden van toeval.</p>
+
+  <span class="section-tag">Met echte data</span>
+  <h2>Wat ik anders zou doen</h2>
+  <ul>
+    <li><strong>Vooraf de groepsgrootte berekenen:</strong> welk verschil moet je kunnen zien, en hoeveel klanten zijn daarvoor nodig?</li>
+    <li><strong>De campagnenaam in de rekenregel opnemen</strong>, anders zit bij elke campagne dezelfde groep in de holdout.</li>
+    <li><strong>De drempels toetsen.</strong> Ze zijn nu een startpunt, geen uitkomst.</li>
+    <li><strong>Het kanaal vastleggen.</strong> 557 van de 6.025 benaderde klanten hebben geen e-mailadres. Is e-mail het enige kanaal, dan horen zij niet in de selectie.</li>
+    <li><strong>Rekening houden met drie vergelijkingen</strong> tegelijk, en op marge sturen in plaats van alleen omzet.</li>
+  </ul>
+
+  <div class="cta-card">
+    <h3>Zelf nakijken?</h3>
+    <p>De SQL, de datagenerator en de uitleg staan op GitHub. Je kunt alles zelf draaien.</p>
+    <div class="btn-row">
+      <a href="https://github.com/bastiaanvdh/portfolio/tree/main/doelgroeptest" class="btn-primary">→ Bekijk de SQL</a>
+      <a href="../index.html#werk" class="btn-secondary">Alle projecten</a>
+    </div>
+  </div>
+</div>
+
+<a class="next" href="klantreis-mobiel.html"><span class="m"><span>(Volgende case)</span><span></span></span><strong>Klantreis en mobiel →</strong></a>
+<footer class="m"><span>© 2026 Bastiaan van der Horst · Harlingen</span><a href="../index.html">Terug naar de homepage ↑</a></footer>
+<script>/* build_cases: leesvoortgang */(function(){var b=document.getElementById("bar");function u(){var h=document.documentElement.scrollHeight-innerHeight;b.style.width=(h>0?scrollY/h*100:0)+"%"}addEventListener("scroll",u,{passive:true});u()})();</script>
+</body>
+</html>
